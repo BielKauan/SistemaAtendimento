@@ -1,0 +1,54 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    color: #333;
+
+}
+
+header {
+    background-color: #0b4f6c;
+    color: white;
+    padding: 15px 30px;
+}
+
+.abas {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.aba {
+    background-color: transparent;
+    border: none;
+    color: #cbd5e1;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.aba.ativa {
+    color: white;
+    border-bottom: 3px solid #f59e0b;
+
+}
+
+main {
+    padding: 20px 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card-kpi .card-grafico {
+    background-color: white;   
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+}
+
+.valor-kpi {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px 0;
+}
