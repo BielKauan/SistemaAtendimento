@@ -1,7 +1,7 @@
-const API_URL = "http://127.0.0";
+const API_URL = "http://127.0.0.1:8000/api";
 
 async function carregarDashboard() {
-    const resposta = await fetch( '$(API_URL)/visao-geral');
+    const resposta = await fetch( '${API_URL}/visao-geral');
     const dados = await resposta.json();
 
     renderizarCards(dados.ultimo_registro);
@@ -9,8 +9,8 @@ async function carregarDashboard() {
 
 }
 
-function renderizaCards(ultimo) {
-    const container = document.getElementByld("cards-kpi");
+function renderizarCards(ultimo) {
+    const container = document.getElementById("cards-kpi");
 
     if (!ultimo) {
         container.innerHTML = '<div class="card-kpi">Nenhum dado cadastrado no sistema ainda.</div>';
@@ -33,7 +33,7 @@ function renderizaCards(ultimo) {
 }
 
 function renderizarGrafico(meses, graficos) {
-    const chart = echarts.init(document.getElementByld("grafico-principal"));
+    const chart = echarts.init(document.getElementById("grafico-principal"));
     chart.setOption({
         tooltip: { trigger: "axis"},
         legend: { bottom: 0},
@@ -41,7 +41,7 @@ function renderizarGrafico(meses, graficos) {
         xAxis: { type: "category", data: meses},
         yAxis: [
             { type: "value", name: "tempo (min)" },
-            { type: "value", name: "NEDOCS" (pontos)}
+            { type: "value", name: "NEDOCS (pontos)" }
         ],
         series: [
             {name: "LOS com internacao", type: "bar", data: graficos.los_com_internacao, itemStyle: {color: "#0b4f6c"}},
@@ -49,11 +49,10 @@ function renderizarGrafico(meses, graficos) {
             {name: "Mediana NEDOCS", type: "line", yAxisIndex: 1, data: graficos.nedocs, itemStyle: { color: "#f59e0b"}}
         ]
     });
-
+}
     function mudarAba(aba) {
         document.querySelectorAll(".aba").forEach(btn => btn.classList.remove("ativa"));
         event.target.classList.add("ativa");
 
     }
     carregarDashboard();
-}

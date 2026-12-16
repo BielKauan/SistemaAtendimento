@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="pt_BR">
+<html lang="pt_br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Análise de Atendimento</title>
     <link rel="stylesheet" href="style.css">
-    <script src="https://jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
 </head>
 <body>
     <header>
         <h1>Painel de Indicadores</h1>
-        <nav> class="abas">
-            <button class="aba ativa" onclick="mudarAba('visao-geral')">Visao Geral</button>
-            <button class="aba" onclik="mudarAba('pronto-socorro')"> Pronto-Socorro </button>
+        <nav class="abas">
+            <button class="aba ativa" onclick="mudarAba('visao-geral')">Visão Geral</button>
+            <button class="aba" onclick="mudarAba('pronto-socorro')"> Pronto-Socorro </button>
             <button class="aba" onclick="mudarAba('internacao')">Unidades de Internação</button>
         </nav>
     </header>
     
     <main>
-        <section> id="cards-kpi class="grid-kpis"></section>
-        <section> class="card-grafico">
+        <section id="cards-kpi" class="grid-kpis"></section>
+        <section class="card-grafico">
             <h2>NEDOCS X LOS com internação x LOS sem internação</h2>
-            <div> id="grafico principal" style="width: 100%; height: 400px;"</div>
+            <div id="grafico-principal" style="width: 100%; height: 400px;"></div>
         </section>
     </main>
 

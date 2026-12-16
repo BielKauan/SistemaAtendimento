@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(tittle="Indicadores hospitalares")
+app = FastAPI(title="Indicadores hospitalares")
 
 app.add_middleware(
     CORSMiddleware,
@@ -25,7 +25,11 @@ def iniciar_banco():
     tempo_porta_medico REAL,
     giro_leitos REAL,
     tmp_ps REAL,
-    fator_utilziacao REAL)""")
+    fator_utilizacao REAL)""")
+
+    conn.close()
+
+iniciar_banco()
 
 # Modelo de dados que o sistema aceita receber
 
@@ -34,6 +38,7 @@ class RegistroMensal(BaseModel):
     nedocs: float
     los_com_internacao: float
     los_sem_internacao: float
+    tempo_porta_medico: float
     giro_leitos: float
     tmp_ps: float
     fator_utilizacao: float
